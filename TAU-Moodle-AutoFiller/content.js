@@ -1,6 +1,6 @@
 class TAUMoodleAutofiller {
   constructor() {
-    this.debugMode = true;
+    this.debugMode = false; // set to true to print debug messages (never prints filled values)
     this.init();
   }
 
@@ -257,7 +257,7 @@ class TAUMoodleAutofiller {
   fillField(field, value) {
     if (!field || !value) return;
 
-    this.log(`Filling field with value: "${value.substring(0, 3)}***"`);
+    this.log(`Filling field (${value.length} characters)`);
 
     // Clear and focus
     field.value = '';
